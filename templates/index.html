@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus | Network Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">N</div><span>NEXUS</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#"><span class="nav-icon">◫</span> Overview</a>
+    <a class="nav-item" href="#interfaces"><span class="nav-icon">⌘</span> Interfaces</a>
+    <a class="nav-item" href="#connections"><span class="nav-icon">⇄</span> Connections</a>
+    <div class="sidebar-bottom">
+      <div class="system-card">
+        <span class="pulse"></span>
+        <div><strong>Local monitoring</strong><small>This device only</small></div>
+      </div>
+      <div class="profile"><div class="avatar">U</div><div><strong>Local User</strong><small>Administrator view</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><div class="eyebrow">NETWORK INTELLIGENCE</div><h1>Overview</h1></div>
+      <div class="top-actions"><span class="live-pill"><i></i> LIVE UPDATES</span><div class="date-chip" id="clock">--:--:--</div></div>
+    </header>
+
+    <section class="welcome-row">
+      <div><h2>Network activity</h2><p>Real-time traffic overview for your computer.</p></div>
+      <div class="refresh-note"><span class="pulse"></span> Refreshing every 2 seconds</div>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-top"><span>DOWNLOAD SPEED</span><span class="metric-symbol down">↓</span></div>
+        <div class="metric-value"><strong id="download">0.000</strong><span>Mbps</span></div>
+        <div class="metric-foot"><span class="status-dot blue"></span> Incoming traffic</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span>UPLOAD SPEED</span><span class="metric-symbol up">↑</span></div>
+        <div class="metric-value"><strong id="upload">0.000</strong><span>Mbps</span></div>
+        <div class="metric-foot"><span class="status-dot violet"></span> Outgoing traffic</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span>DATA RECEIVED</span><span class="metric-symbol down">⇣</span></div>
+        <div class="metric-value"><strong id="received">0.00</strong><span>MB</span></div>
+        <div class="metric-foot">Since last system boot</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top"><span>DATA SENT</span><span class="metric-symbol up">⇡</span></div>
+        <div class="metric-value"><strong id="sent">0.00</strong><span>MB</span></div>
+        <div class="metric-foot">Since last system boot</div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel traffic-panel">
+        <div class="panel-heading"><div><h3>Traffic overview</h3><p>Live bandwidth throughput</p></div><span class="tag">LIVE</span></div>
+        <div class="chart-legend"><span><i class="legend-blue"></i> Download</span><span><i class="legend-violet"></i> Upload</span></div>
+        <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+      </article>
+      <article class="panel packet-panel">
+        <div class="panel-heading"><div><h3>Packet activity</h3><p>Network packet counters</p></div><span class="panel-icon">▦</span></div>
+        <div class="packet-stat"><span>Packets received</span><strong id="packets-received">0</strong></div>
+        <div class="progress-track"><div class="progress-fill blue-fill" id="received-bar"></div></div>
+        <div class="packet-stat"><span>Packets sent</span><strong id="packets-sent">0</strong></div>
+        <div class="progress-track"><div class="progress-fill violet-fill" id="sent-bar"></div></div>
+        <div class="packet-note">Counters are cumulative since system boot.</div>
+      </article>
+    </section>
+
+    <section class="panel table-panel" id="interfaces">
+      <div class="panel-heading"><div><h3>Network interfaces</h3><p>Adapters detected on this device</p></div><span class="count-badge" id="interface-count">0 ACTIVE</span></div>
+      <div class="table-scroll"><table><thead><tr><th>INTERFACE</th><th>IPv4 ADDRESS</th><th>LINK SPEED</th><th>STATUS</th></tr></thead><tbody id="interfaces-body"><tr><td colspan="4" class="empty">Loading interfaces...</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel table-panel" id="connections">
+      <div class="panel-heading"><div><h3>Recent socket connections</h3><p>Connection metadata available to this user account</p></div><span class="count-badge" id="connection-count">0 FOUND</span></div>
+      <div class="table-scroll"><table><thead><tr><th>PROTOCOL</th><th>LOCAL ENDPOINT</th><th>REMOTE ENDPOINT</th><th>STATE</th><th>PID</th></tr></thead><tbody id="connections-body"><tr><td colspan="5" class="empty">Loading connections...</td></tr></tbody></table></div>
+      <p class="table-hint">Some processes or connections may be hidden by operating-system permissions. This is not a packet-capture tool.</p>
+    </section>
+    <footer> NEXUS NETWORK MONITOR <span>Built with Python · Flask · psutil</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
